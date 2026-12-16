@@ -42,3 +42,9 @@ tasks.register('syncIdeLibraries', Sync) {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     into layout.buildDirectory.dir('ide-libs')
 }
+
+tasks.register('benchmark', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'ua.hotel.repository.SearchBenchmark'
+    systemProperty 'logback.configurationFile', file('benchmark-logback.xml').absolutePath
+}

@@ -5,3 +5,4 @@ roomNumber,type,pricePerNight
 104,SUITE
 105,SINGLE,-10
 106,DELUXE,2400.0
+101,DOUBLE,1250.0
