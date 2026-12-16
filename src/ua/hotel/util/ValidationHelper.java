@@ -1,17 +1,8 @@
 package ua.hotel.util;
 
 import java.time.LocalDate;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Set;
 
 final class ValidationHelper {
-
-    static final Set<String> ROOM_TYPES = Collections.unmodifiableSet(
-            new HashSet<String>(Arrays.asList("SINGLE", "DOUBLE", "SUITE", "DELUXE")));
-    static final Set<String> BOOKING_STATUSES = Collections.unmodifiableSet(
-            new HashSet<String>(Arrays.asList("CONFIRMED", "CHECKED_IN", "CHECKED_OUT", "CANCELLED")));
 
     private ValidationHelper() {
     }
@@ -50,14 +41,6 @@ final class ValidationHelper {
                     + ", got: " + value);
         }
         return value;
-    }
-
-    static String requireOneOf(String value, String fieldName, Set<String> allowedValues) {
-        String normalized = FormatHelper.normalize(requireNotBlank(value, fieldName));
-        if (!allowedValues.contains(normalized)) {
-            throw new IllegalArgumentException(fieldName + " must be one of " + allowedValues + ", got: " + value);
-        }
-        return normalized;
     }
 
     static LocalDate requireAdultBirthDate(LocalDate birthDate, String fieldName) {

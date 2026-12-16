@@ -4,8 +4,10 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
 import ua.hotel.model.Booking;
+import ua.hotel.model.BookingStatus;
 import ua.hotel.model.Guest;
 import ua.hotel.model.Room;
+import ua.hotel.model.RoomType;
 
 public final class HotelUtils {
 
@@ -42,11 +44,11 @@ public final class HotelUtils {
     }
 
     public static int requireRoomNumber(int value) {
-        return ValidationHelper.requirePositive(value, "Room number");
+        return ValidationHelper.requireInRange(value, 1, 999, "Room number");
     }
 
-    public static String requireRoomType(String value) {
-        return ValidationHelper.requireOneOf(value, "Room type", ValidationHelper.ROOM_TYPES);
+    public static RoomType requireRoomType(RoomType value) {
+        return ValidationHelper.requireNotNull(value, "Room type");
     }
 
     public static double requirePositivePrice(double value, String fieldName) {
@@ -69,8 +71,8 @@ public final class HotelUtils {
         return ValidationHelper.requireAfter(checkOutDate, checkInDate, "Check-out date");
     }
 
-    public static String requireBookingStatus(String value) {
-        return ValidationHelper.requireOneOf(value, "Booking status", ValidationHelper.BOOKING_STATUSES);
+    public static BookingStatus requireBookingStatus(BookingStatus value) {
+        return ValidationHelper.requireNotNull(value, "Booking status");
     }
 
     public static Booking requireBooking(Booking booking) {
@@ -93,5 +95,23 @@ public final class HotelUtils {
     public static double totalPrice(Booking booking) {
         Booking checkedBooking = requireBooking(booking);
         return nights(checkedBooking) * checkedBooking.getRoom().getPricePerNight();
+    }
+
+    public static String roomTypeDescription(RoomType roomType) {
+        return switch (requireRoomType(roomType)) {
+            case SINGLE -> "Single room";
+            case DOUBLE -> "Double room";
+            case SUITE -> "Suite";
+            case DELUXE -> "Deluxe room";
+        };
+    }
+
+    public static String nextBookingAction(BookingStatus status) {
+        return switch (requireBookingStatus(status)) {
+            case CONFIRMED -> "Check in the guest";
+            case CHECKED_IN -> "Check out the guest";
+            case CHECKED_OUT -> "Close the booking";
+            case CANCELLED -> "No action available";
+        };
     }
 }

@@ -1,20 +1,21 @@
 package ua.hotel.model;
 
+import java.time.LocalDateTime;
 import java.util.Objects;
 
-import ua.common.BaseEntity;
 import ua.hotel.util.HotelUtils;
 
-public final class Room extends BaseEntity {
+public final class Room {
 
     private final int roomNumber;
-    private final String roomType;
+    private final RoomType roomType;
+    private final LocalDateTime createdAt;
     private double pricePerNight;
 
-    public Room(int roomNumber, String roomType, double pricePerNight) {
-        super();
+    public Room(int roomNumber, RoomType roomType, double pricePerNight) {
         this.roomNumber = HotelUtils.requireRoomNumber(roomNumber);
         this.roomType = HotelUtils.requireRoomType(roomType);
+        this.createdAt = LocalDateTime.now();
         setPricePerNight(pricePerNight);
     }
 
@@ -22,8 +23,12 @@ public final class Room extends BaseEntity {
         return roomNumber;
     }
 
-    public String getRoomType() {
+    public RoomType getRoomType() {
         return roomType;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 
     public double getPricePerNight() {
@@ -36,7 +41,7 @@ public final class Room extends BaseEntity {
 
     @Override
     public String toString() {
-        return "Room{roomNumber=" + roomNumber + ", roomType='" + roomType + "', pricePerNight="
+        return "Room{roomNumber=" + roomNumber + ", roomType=" + roomType + ", pricePerNight="
                 + HotelUtils.formatMoney(pricePerNight) + ", createdAt=" + createdAt + "}";
     }
 

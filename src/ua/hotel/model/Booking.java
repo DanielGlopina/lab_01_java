@@ -1,24 +1,26 @@
 package ua.hotel.model;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Objects;
-import ua.common.BaseEntity;
+
 import ua.hotel.util.HotelUtils;
 
-public final class Booking extends BaseEntity {
+public final class Booking {
 
     private final Room room;
     private final Guest guest;
     private final LocalDate checkInDate;
     private final LocalDate checkOutDate;
-    private String status;
+    private final LocalDateTime createdAt;
+    private BookingStatus status;
 
-    public Booking(Room room, Guest guest, LocalDate checkInDate, LocalDate checkOutDate, String status) {
-        super();
+    public Booking(Room room, Guest guest, LocalDate checkInDate, LocalDate checkOutDate, BookingStatus status) {
         this.room = HotelUtils.requireRoom(room);
         this.guest = HotelUtils.requireGuest(guest);
         this.checkInDate = HotelUtils.requireNotNullDate(checkInDate, "Check-in date");
         this.checkOutDate = HotelUtils.requireCheckoutDate(this.checkInDate, checkOutDate);
+        this.createdAt = LocalDateTime.now();
         setStatus(status);
     }
 
@@ -38,18 +40,22 @@ public final class Booking extends BaseEntity {
         return checkOutDate;
     }
 
-    public String getStatus() {
+    public BookingStatus getStatus() {
         return status;
     }
 
-    public final void setStatus(String status) {
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public final void setStatus(BookingStatus status) {
         this.status = HotelUtils.requireBookingStatus(status);
     }
 
     @Override
     public String toString() {
         return "Booking{room=" + room + ", guest=" + guest + ", checkInDate=" + checkInDate
-                + ", checkOutDate=" + checkOutDate + ", status='" + status + "', createdAt=" + createdAt + "}";
+                + ", checkOutDate=" + checkOutDate + ", status=" + status + ", createdAt=" + createdAt + "}";
     }
 
     @Override
