@@ -5,7 +5,7 @@ import java.util.Objects;
 
 import ua.hotel.util.HotelUtils;
 
-public final class Room {
+public final class Room implements Comparable<Room> {
 
     private final int roomNumber;
     private final RoomType roomType;
@@ -17,6 +17,15 @@ public final class Room {
         this.roomType = HotelUtils.requireRoomType(roomType);
         this.createdAt = LocalDateTime.now();
         setPricePerNight(pricePerNight);
+    }
+
+    public String identity() {
+        return Integer.toString(roomNumber);
+    }
+
+    @Override
+    public int compareTo(Room other) {
+        return Integer.compare(roomNumber, other.roomNumber);
     }
 
     public int getRoomNumber() {
