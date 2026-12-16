@@ -1,0 +1,29 @@
+package ua.hotel.util;
+
+import java.util.Locale;
+
+final class FormatHelper {
+
+    private FormatHelper() {
+    }
+
+    static String normalize(String value) {
+        return value.trim().toUpperCase(Locale.ROOT);
+    }
+
+    static String normalizeEmail(String value) {
+        return value.trim().toLowerCase(Locale.ROOT);
+    }
+
+    static String capitalize(String value) {
+        String trimmed = value.trim().toLowerCase(Locale.ROOT);
+        if (trimmed.isEmpty()) {
+            return trimmed;
+        }
+        return trimmed.substring(0, 1).toUpperCase(Locale.ROOT) + trimmed.substring(1);
+    }
+
+    static String formatMoney(double amount) {
+        return String.format(Locale.US, "%.2f", amount);
+    }
+}
